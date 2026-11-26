@@ -220,7 +220,7 @@ def _build_action_proposal(
     mentioned_camps = _extract_campaigns(text) or ([session["last_campaign_id"]] if session.get("last_campaign_id") else [])
 
     # 1. Promote waitlisted attendees
-    if any(k in low for k in ["promote waitlist", "backfill waitlist", "promote waitlisted", "convert waitlist", "waitlist to confirmed"]):
+    if re.search(r"\b(promote|backfill|convert)\b.*\bwaitlist", low) or "waitlist to confirmed" in low:
         m_cnt = re.search(r"\b(\d+)\b", low)
         cnt = int(m_cnt.group(1)) if m_cnt else 55
         avail = compute_overview(conn, "live")["funnel"]["waitlisted_external"]

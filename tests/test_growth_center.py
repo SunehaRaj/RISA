@@ -127,3 +127,12 @@ def test_copilot_grounding_boundaries_followups_and_actions() -> None:
     diff_resp = chat_copilot(ChatRequest(message="What changed vs the original dataset?", session_id=sid))
     assert "C02" in diff_resp["reply"]
     assert "25,000" in diff_resp["reply"]
+
+    # Waitlist prompt chip with count between "Promote" and "waitlisted"
+    wl_resp = chat_copilot(ChatRequest(message="Promote 55 waitlisted attendees to confirmed", session_id=sid))
+    assert len(wl_resp["proposed_actions"]) == 1
+    assert wl_resp["proposed_actions"][0]["action_type"] == "promote_waitlist"
+    assert wl_resp["proposed_actions"][0]["params"]["count"] == 55
+    ex_wl = execute_action(ActionExecuteRequest(action_type="promote_waitlist", params=wl_resp["proposed_actions"][0]["params"]))
+    assert ex_wl["ok"] is True
+    assert get_full_state("live")["overview"]["funnel"]["confirmed_external"] == 2555

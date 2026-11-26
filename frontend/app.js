@@ -169,17 +169,17 @@ function renderFunnelChart(ov) {
   const bars = stages
     .map((s, i) => {
       const y = i * rowH + 8;
-      const w = Math.max(36, (Math.log10(Math.max(2, s.val)) / maxLog) * 290);
+      const w = Math.max(30, (Math.log10(Math.max(2, s.val)) / maxLog) * 195);
       return `
         <text x="4" y="${y + 18}" font-size="11.5" font-weight="600" fill="#1e293b">${esc(s.label)}</text>
-        <rect x="155" y="${y + 4}" width="${w.toFixed(1)}" height="21" rx="4" fill="${s.color}" opacity="0.9"></rect>
-        <text x="${(155 + w + 8).toFixed(1)}" y="${y + 18}" font-size="11.5" font-weight="700" fill="#0f172a">${fmtNum(s.val)}</text>
-        <text x="530" y="${y + 18}" font-size="10.5" fill="#64748b" text-anchor="end">${esc(s.note)}</text>
+        <rect x="148" y="${y + 4}" width="${w.toFixed(1)}" height="21" rx="4" fill="${s.color}" opacity="0.9"></rect>
+        <text x="${(148 + w + 8).toFixed(1)}" y="${y + 18}" font-size="11.5" font-weight="700" fill="#0f172a">${fmtNum(s.val)}</text>
+        <text x="556" y="${y + 18}" font-size="10.5" fill="#64748b" text-anchor="end">${esc(s.note)}</text>
       `;
     })
     .join("");
 
-  document.getElementById("funnelChart").innerHTML = `<svg viewBox="0 0 540 ${svgH}" role="img" aria-label="Acquisition Funnel">${bars}</svg>`;
+  document.getElementById("funnelChart").innerHTML = `<svg viewBox="0 0 560 ${svgH}" role="img" aria-label="Acquisition Funnel">${bars}</svg>`;
 }
 
 function renderWeeklyChart(ts, ov) {
@@ -286,17 +286,27 @@ function renderQuadrant(campaigns) {
   const midY = yAt(75);
   const colorMap = { SCALE: "#15803d", HEALTHY: "#0f766e", WATCH: "#d97706", BLEED: "#be123c", PAUSED: "#64748b" };
 
+  const labelOffsets = {
+    C05: { dx: -8, dy: 14, anchor: "end" },
+    C06: { dx: -10, dy: -6, anchor: "end" },
+    C04: { dx: 0, dy: -14, anchor: "middle" },
+    C07: { dx: 10, dy: -8, anchor: "start" },
+    C01: { dx: 12, dy: 12, anchor: "start" },
+  };
   const bubbles = paid
     .map((c) => {
       const cx = xAt(c.cpv_inr);
       const cy = yAt(c.conf_to_vis_pct);
       const r = Math.max(8, Math.min(28, Math.sqrt(Math.max(1000, c.actual_spend_inr) / 140)));
       const col = colorMap[c.health_signal] || "#0284c7";
+      const off = labelOffsets[c.campaign_id] || { dx: 0, dy: -(r + 4), anchor: "middle" };
+      const lx = cx + off.dx;
+      const ly = off.dy < 0 ? Math.min(cy - r - 3, cy + off.dy) : Math.max(cy + r + 11, cy + off.dy);
       return `
         <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}" fill="${col}" fill-opacity="0.72" stroke="#fff" stroke-width="1.5">
           <title>${c.campaign_id} ${c.campaign_name}: CPV INR ${c.cpv_inr}, Show-up ${c.conf_to_vis_pct}%, Spend ${fmtInr(c.actual_spend_inr)}, Visitors ${c.visitors}</title>
         </circle>
-        <text x="${cx.toFixed(1)}" y="${(cy - r - 4).toFixed(1)}" font-size="10.5" font-weight="700" fill="#0f172a" text-anchor="middle">${esc(c.campaign_id)} (₹${Math.round(c.cpv_inr)})</text>
+        <text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" font-size="10" font-weight="700" fill="#0f172a" text-anchor="${off.anchor}">${esc(c.campaign_id)} (₹${Math.round(c.cpv_inr)})</text>
       `;
     })
     .join("");
