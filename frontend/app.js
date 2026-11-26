@@ -277,7 +277,7 @@ function renderQuadrant(campaigns) {
   const plotW = W - padL - padR;
   const plotH = H - padT - padB;
   const maxCPV = Math.max(380, ...paid.map((c) => c.cpv_inr + 30));
-  const minShow = 45, maxShow = 100;
+  const minShow = 45, maxShow = 102;
 
   const xAt = (cpv) => padL + (cpv / maxCPV) * plotW;
   const yAt = (show) => padT + plotH - ((Math.max(minShow, Math.min(maxShow, show)) - minShow) / (maxShow - minShow)) * plotH;
@@ -287,11 +287,11 @@ function renderQuadrant(campaigns) {
   const colorMap = { SCALE: "#15803d", HEALTHY: "#0f766e", WATCH: "#d97706", BLEED: "#be123c", PAUSED: "#64748b" };
 
   const labelOffsets = {
-    C05: { dx: -8, dy: 14, anchor: "end" },
-    C06: { dx: -10, dy: -6, anchor: "end" },
-    C04: { dx: 0, dy: -14, anchor: "middle" },
-    C07: { dx: 10, dy: -8, anchor: "start" },
-    C01: { dx: 12, dy: 12, anchor: "start" },
+    C04: { dx: -19, dy: -4, anchor: "end" },
+    C06: { dx: -14, dy: -2, anchor: "end" },
+    C05: { dx: -13, dy: 15, anchor: "end" },
+    C07: { dx: 15, dy: 0, anchor: "start" },
+    C01: { dx: 20, dy: 12, anchor: "start" },
   };
   const bubbles = paid
     .map((c) => {
@@ -299,14 +299,15 @@ function renderQuadrant(campaigns) {
       const cy = yAt(c.conf_to_vis_pct);
       const r = Math.max(8, Math.min(28, Math.sqrt(Math.max(1000, c.actual_spend_inr) / 140)));
       const col = colorMap[c.health_signal] || "#0284c7";
-      const off = labelOffsets[c.campaign_id] || { dx: 0, dy: -(r + 4), anchor: "middle" };
-      const lx = cx + off.dx;
-      const ly = off.dy < 0 ? Math.min(cy - r - 3, cy + off.dy) : Math.max(cy + r + 11, cy + off.dy);
+      const off = labelOffsets[c.campaign_id];
+      const lx = off ? cx + off.dx : cx;
+      const ly = off ? cy + off.dy : cy - r - 4;
+      const anchor = off ? off.anchor : "middle";
       return `
         <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}" fill="${col}" fill-opacity="0.72" stroke="#fff" stroke-width="1.5">
           <title>${c.campaign_id} ${c.campaign_name}: CPV INR ${c.cpv_inr}, Show-up ${c.conf_to_vis_pct}%, Spend ${fmtInr(c.actual_spend_inr)}, Visitors ${c.visitors}</title>
         </circle>
-        <text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" font-size="10" font-weight="700" fill="#0f172a" text-anchor="${off.anchor}">${esc(c.campaign_id)} (₹${Math.round(c.cpv_inr)})</text>
+        <text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" font-size="10" font-weight="700" fill="#0f172a" text-anchor="${anchor}">${esc(c.campaign_id)} (₹${Math.round(c.cpv_inr)})</text>
       `;
     })
     .join("");
