@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusFest Bengaluru · Growth Center & AI Copilot</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <div class="brand-mark" aria-hidden="true">CF</div>
+      <div>
+        <div class="brand-title">CampusFest 2025 · Growth Command Center</div>
+        <div class="brand-sub">Bengaluru (Tier 1) · Challenge A: Attendee Growth · M. Suneha Raj (22EE38021, IIT Kharagpur)</div>
+      </div>
+    </div>
+
+    <div class="topbar-controls">
+      <label class="control-pill" for="asOfSelect">
+        <span>Snapshot:</span>
+        <select id="asOfSelect" aria-label="Point-in-time snapshot date">
+          <option value="live" selected>Live Workspace (Post-Edits)</option>
+          <option value="2025-04-20">2025-04-20 (Final Window)</option>
+          <option value="2025-04-13">2025-04-13 (Event Day 2 End)</option>
+          <option value="2025-04-12">2025-04-12 (Event Day 1 End)</option>
+          <option value="2025-03-15">2025-03-15 (Revised Plan Date)</option>
+          <option value="2025-02-28">2025-02-28 (Mid-Campaign)</option>
+          <option value="2025-01-31">2025-01-31 (Early Launch)</option>
+        </select>
+      </label>
+
+      <button type="button" class="btn btn-secondary" id="openConstraintsBtn">Targets &amp; Capacity</button>
+      <button type="button" class="btn btn-secondary" id="openGeminiBtn">AI Config</button>
+      <button type="button" class="btn btn-danger-outline" id="resetDbBtn">Reset to Original Data</button>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <main class="main-pane">
+      <nav class="tab-bar" role="tablist" aria-label="Growth Center Sections">
+        <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="overview">1. Measure &amp; Funnel</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="diagnose">2. Diagnose &amp; ML Signals</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="decide">3. Decisions &amp; Simulator</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="execute">4. Manage Execution</button>
+      </nav>
+
+      <!-- TAB 1: MEASURE & FUNNEL -->
+      <section id="tab-overview" class="tab-panel active" role="tabpanel">
+        <div class="kpi-grid" id="kpiGrid"></div>
+
+        <div class="grid-2">
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h2>End-to-End Acquisition Funnel</h2>
+                <p class="card-sub">Anonymous daily top-of-funnel vs deduplicated external person-level records</p>
+              </div>
+              <span class="badge badge-info" id="planLabelBadge">Attendee revised plan</span>
+            </div>
+            <div id="funnelChart" class="chart-box"></div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h2>Weekly Spend &amp; Registration Pacing</h2>
+                <p class="card-sub">Weekly marketing spend (INR) vs cumulative external registrations &amp; target pace</p>
+              </div>
+              <span class="badge badge-neutral">15 Jan – 20 Apr 2025</span>
+            </div>
+            <div id="weeklyChart" class="chart-box"></div>
+          </article>
+        </div>
+
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2>Campaign Unit Economics &amp; Funnel Breakdown</h2>
+              <p class="card-sub">Deduplicated external attribution (`person_type = external`, verified admitted check-ins only)</p>
+            </div>
+            <button type="button" class="btn btn-sm btn-primary" data-jump="execute">Edit Allocations &rarr;</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="overviewCampaignTable">
+              <thead>
+                <tr>
+                  <th>Campaign</th>
+                  <th>Owner</th>
+                  <th>Status</th>
+                  <th class="num">Net Spend</th>
+                  <th class="num">Allocated</th>
+                  <th class="num">Identified</th>
+                  <th class="num">Registered</th>
+                  <th class="num">Confirmed</th>
+                  <th class="num">Visitors</th>
+                  <th class="num">Conf&rarr;Vis</th>
+                  <th class="num">CPV</th>
+                  <th class="num">Projected</th>
+                  <th>Signal</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="card hygiene-card">
+          <div class="card-head">
+            <div>
+              <h2>Data Hygiene &amp; Snapshot Integrity Audit</h2>
+              <p class="card-sub">Enforces deduplication, non-external exclusion, and temporal cutoff protection</p>
+            </div>
+          </div>
+          <div id="hygieneStrip" class="hygiene-grid"></div>
+        </article>
+      </section>
+
+      <!-- TAB 2: DIAGNOSE & ML SIGNALS -->
+      <section id="tab-diagnose" class="tab-panel" role="tabpanel" hidden>
+        <div class="grid-2">
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h2>Channel Efficiency Quadrant</h2>
+                <p class="card-sub">Cost per Visitor (INR) vs Confirmed&rarr;Visitor Show-Up Rate (Bubble size = Spend)</p>
+              </div>
+            </div>
+            <div id="quadrantChart" class="chart-box"></div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h2>Automated Bottleneck &amp; Incident Detector</h2>
+                <p class="card-sub">Live diagnostic rules scanning funnel leaks, opt-outs, and check-in anomalies</p>
+              </div>
+            </div>
+            <div id="bottlenecksList" class="stack-list"></div>
+          </article>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h2>ML Show-Up Propensity Model (Leakage-Free)</h2>
+                <p class="card-sub" id="mlMetricsSub">Standardized Logistic Regression trained on confirmed external registrants</p>
+              </div>
+              <span class="badge badge-success" id="mlAucBadge">AUC --</span>
+            </div>
+            <div id="mlDriversChart" class="chart-box"></div>
+            <div id="mlRiskTiers" class="mini-cards-row"></div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h2>Lead-Time Decay &amp; Nurture Engagement</h2>
+                <p class="card-sub">Early-bird show-up attenuation (46+d vs 0-7d) and nurture email response cohorts</p>
+              </div>
+            </div>
+            <div id="decayAndNurtureBox"></div>
+          </article>
+        </div>
+
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2>Gate Check-In Anomalies &amp; Cross-Dataset Sponsor Activations</h2>
+              <p class="card-sub">Scanner incidents isolated to C01 and observational-only sponsor links from Sponsor Dataset</p>
+            </div>
+          </div>
+          <div class="grid-2" id="incidentsAndSponsors"></div>
+        </article>
+      </section>
+
+      <!-- TAB 3: DECISIONS & SIMULATOR -->
+      <section id="tab-decide" class="tab-panel" role="tabpanel" hidden>
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2>5 Ranked Growth Bets &amp; Live Scale/Change/Stop Thresholds</h2>
+              <p class="card-sub">ICE-weighted prioritization evaluated continuously against live database KPIs</p>
+            </div>
+          </div>
+          <div id="strategiesGrid" class="strategies-grid"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2>Counterfactual Budget Reallocation &amp; Venue Capacity Simulator</h2>
+              <p class="card-sub">Models diminishing returns (&alpha;=0.85), waitlist backfill, gate rescue, and Bengaluru 2,500/day capacity cap</p>
+            </div>
+            <div class="btn-group">
+              <button type="button" class="btn btn-secondary btn-sm" id="presetStretchBtn">Load Recommended Bengaluru Stretch Mix</button>
+              <button type="button" class="btn btn-primary btn-sm" id="applySimBudgetsBtn">Apply Budgets to Workspace</button>
+            </div>
+          </div>
+
+          <div class="sim-layout">
+            <div class="sim-controls" id="simSliders"></div>
+            <div class="sim-output" id="simOutput"></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2>One-Click Operational Recovery Actions</h2>
+              <p class="card-sub">Execute immediate high-confidence fixes backed by database transitions</p>
+            </div>
+          </div>
+          <div class="ops-actions-row">
+            <div class="ops-box">
+              <h3>Waitlist Auto-Backfill</h3>
+              <p>Promote waitlisted external registrants to <code>confirmed</code> to capture freed slots from 183 cancellations.</p>
+              <div class="inline-form">
+                <input type="number" id="promoteCountInput" value="55" min="1" max="200" aria-label="Waitlist promotion count" />
+                <button type="button" class="btn btn-primary btn-sm" id="promoteWaitlistBtn">Promote Waitlisted</button>
+              </div>
+            </div>
+            <div class="ops-box">
+              <h3>Reconcile Pending C01 Check-ins</h3>
+              <p>Verify the 30 confirmed C01 registrants stuck in <code>pending/unverified</code> from Day 2 16:20 scanner timeout.</p>
+              <button type="button" class="btn btn-primary btn-sm" id="verifyPendingBtn">Verify Pending C01 Scans</button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- TAB 4: MANAGE EXECUTION -->
+      <section id="tab-execute" class="tab-panel" role="tabpanel" hidden>
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2>Manage Campaigns &amp; Budgets (Persistent SQLite Updates)</h2>
+              <p class="card-sub">Edit allocated budgets, targets, statuses, or log new daily performance to test dashboard &amp; AI response</p>
+            </div>
+            <div class="btn-group">
+              <button type="button" class="btn btn-secondary btn-sm" id="openNewCampaignBtn">+ New Campaign</button>
+              <button type="button" class="btn btn-primary btn-sm" id="openLogDailyBtn">+ Log Daily Spend/Funnel</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table" id="manageCampaignsTable">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Campaign</th>
+                  <th>Owner</th>
+                  <th>Status</th>
+                  <th class="num">Allocated Budget (INR)</th>
+                  <th class="num">Target Visitors</th>
+                  <th class="num">Actual Spend</th>
+                  <th class="num">Actual Visitors</th>
+                  <th class="num">Projected</th>
+                  <th>Save</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </article>
+
+        <div class="grid-2">
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h2>Execution Task Board</h2>
+                <p class="card-sub">Track owners, deadlines, expected visitor impact, and AI-created actions</p>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="openNewTaskBtn">+ Add Task</button>
+            </div>
+            <div class="filter-bar">
+              <select id="taskFilterStatus" aria-label="Filter tasks by status">
+                <option value="all">All Statuses</option>
+                <option value="todo">To Do</option>
+                <option value="in_progress">In Progress</option>
+                <option value="blocked">Blocked</option>
+                <option value="done">Done</option>
+              </select>
+              <select id="taskFilterOwner" aria-label="Filter tasks by owner">
+                <option value="all">All Owners</option>
+                <option value="Meera Iyer">Meera Iyer</option>
+                <option value="Arjun Verma">Arjun Verma</option>
+                <option value="Nisha Rao">Nisha Rao</option>
+                <option value="Dev Malhotra">Dev Malhotra</option>
+                <option value="M. Suneha Raj">M. Suneha Raj</option>
+              </select>
+            </div>
+            <div id="tasksList" class="tasks-list"></div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h2>Persistent Change Audit Log</h2>
+                <p class="card-sub">Every edit made by the team or confirmed via the AI Copilot</p>
+              </div>
+            </div>
+            <div id="auditLogList" class="audit-list"></div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- EMBEDDED AI GROWTH ANALYST & COPILOT -->
+    <aside class="copilot-pane" aria-label="Embedded AI Growth Analyst and Copilot">
+      <div class="copilot-header">
+        <div>
+          <div class="copilot-title">AI Growth Analyst &amp; Copilot</div>
+          <div class="copilot-mode" id="copilotModeBadge">Local Grounded SQL/ML Engine</div>
+        </div>
+        <button type="button" class="btn btn-xs btn-secondary" id="clearChatBtn">New Chat</button>
+      </div>
+
+      <div class="prompt-chips" id="promptChips">
+        <button type="button" class="chip" data-q="Why did we miss the 2,200 visitor goal?">Why did we miss 2,200?</button>
+        <button type="button" class="chip" data-q="Compare C04 and C02 unit economics">Compare C04 vs C02</button>
+        <button type="button" class="chip" data-q="What if we shift 50000 from C02 to C04?">Shift ₹50k C02&rarr;C04</button>
+        <button type="button" class="chip" data-q="What is the average age and college breakdown of attendees?">Ask missing demographics</button>
+        <button type="button" class="chip" data-q="Promote 55 waitlisted attendees to confirmed">Promote waitlist action</button>
+        <button type="button" class="chip" data-q="What changed vs the original dataset?">Diff vs Original</button>
+      </div>
+
+      <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
+
+      <form class="chat-input-bar" id="chatForm">
+        <textarea id="chatInput" rows="2" placeholder="Ask about funnel math, channel CPV, ML drivers, what-ifs, or request an action..." required></textarea>
+        <button type="submit" class="btn btn-primary" id="chatSendBtn">Ask</button>
+      </form>
+    </aside>
+  </div>
+
+  <!-- NATIVE MODALS -->
+  <dialog id="constraintsDialog" class="modal-dialog">
+    <form method="dialog" id="constraintsForm" class="modal-form">
+      <div class="modal-head">
+        <h3>Edit Live Targets &amp; Venue Capacity</h3>
+        <button type="button" class="btn-close" data-close="constraintsDialog" aria-label="Close">&times;</button>
+      </div>
+      <div class="form-grid">
+        <label>Identified People Goal <input type="number" id="cIdGoal" required min="1" /></label>
+        <label>Registration Goal <input type="number" id="cRegGoal" required min="1" /></label>
+        <label>Unique Visitors Goal <input type="number" id="cVisGoal" required min="1" /></label>
+        <label>Approved Budget (INR) <input type="number" id="cBudget" required min="1000" step="1000" /></label>
+        <label>Daily Venue Capacity <input type="number" id="cVenueCap" required min="200" step="50" /></label>
+        <label>Plan Label <input type="text" id="cLabel" required /></label>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-secondary" data-close="constraintsDialog">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Constraints</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="geminiDialog" class="modal-dialog">
+    <form method="dialog" id="geminiForm" class="modal-form">
+      <div class="modal-head">
+        <h3>Embedded AI Copilot Configuration</h3>
+        <button type="button" class="btn-close" data-close="geminiDialog" aria-label="Close">&times;</button>
+      </div>
+      <p class="modal-note">Optional: Add a Google AI Studio Gemini API key to route queries through <code>gemini-4-hydrogen</code> grounded with live SQLite JSON context. Without a key, the built-in Deterministic SQL/ML Grounded Engine handles all metrics, counterfactuals, actions, and schema boundaries offline.</p>
+      <label>Gemini API Key (stored in runtime memory only)
+        <input type="password" id="geminiApiKeyInput" placeholder="AIza... (leave empty to use Local SQL/ML Engine)" />
+      </label>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-secondary" data-close="geminiDialog">Close</button>
+        <button type="submit" class="btn btn-primary">Update Mode</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="newTaskDialog" class="modal-dialog">
+    <form method="dialog" id="newTaskForm" class="modal-form">
+      <div class="modal-head">
+        <h3>Create Execution Action Task</h3>
+        <button type="button" class="btn-close" data-close="newTaskDialog" aria-label="Close">&times;</button>
+      </div>
+      <div class="form-grid">
+        <label class="span-2">Task Title <input type="text" id="tTitle" required placeholder="e.g., Launch Bengaluru club squad pass at RVCE" /></label>
+        <label class="span-2">Description <textarea id="tDesc" rows="2"></textarea></label>
+        <label>Campaign
+          <select id="tCamp">
+            <option value="C01">C01 Campus Ambassadors</option>
+            <option value="C02">C02 Paid Social</option>
+            <option value="C03">C03 Creator Partners</option>
+            <option value="C04" selected>C04 College Partnerships</option>
+            <option value="C05">C05 Student Referrals</option>
+            <option value="C06">C06 Organic Search</option>
+            <option value="C07">C07 Community Groups</option>
+          </select>
+        </label>
+        <label>Strategy
+          <select id="tStrat">
+            <option value="S1">S1 Squad-Pass Engine</option>
+            <option value="S2">S2 Waitlist &amp; Gate Ops</option>
+            <option value="S3">S3 Search &amp; Brochure Creators</option>
+            <option value="S4">S4 ML Early-Bird Drip</option>
+            <option value="S5">S5 Metro Walk-ins vs Paid Cut</option>
+          </select>
+        </label>
+        <label>Owner
+          <select id="tOwner">
+            <option value="Meera Iyer">Meera Iyer</option>
+            <option value="Arjun Verma">Arjun Verma</option>
+            <option value="Nisha Rao">Nisha Rao</option>
+            <option value="Dev Malhotra">Dev Malhotra</option>
+            <option value="M. Suneha Raj">M. Suneha Raj</option>
+          </select>
+        </label>
+        <label>Priority
+          <select id="tPriority">
+            <option value="P0">P0 (Critical)</option>
+            <option value="P1" selected>P1 (High)</option>
+            <option value="P2">P2 (Normal)</option>
+          </select>
+        </label>
+        <label>Deadline <input type="date" id="tDeadline" value="2025-05-05" required /></label>
+        <label>Est. Visitor Impact <input type="number" id="tImpact" value="60" min="0" /></label>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-secondary" data-close="newTaskDialog">Cancel</button>
+        <button type="submit" class="btn btn-primary">Create Task</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="newCampaignDialog" class="modal-dialog">
+    <form method="dialog" id="newCampaignForm" class="modal-form">
+      <div class="modal-head">
+        <h3>Launch New Campaign</h3>
+        <button type="button" class="btn-close" data-close="newCampaignDialog" aria-label="Close">&times;</button>
+      </div>
+      <div class="form-grid">
+        <label class="span-2">Campaign Name <input type="text" id="ncName" required placeholder="e.g., Namma Metro QR Express" /></label>
+        <label>Channel <input type="text" id="ncChannel" value="offline_transit" required /></label>
+        <label>Owner
+          <select id="ncOwner">
+            <option value="Meera Iyer">Meera Iyer</option>
+            <option value="Arjun Verma">Arjun Verma</option>
+            <option value="Nisha Rao">Nisha Rao</option>
+            <option value="Dev Malhotra">Dev Malhotra</option>
+            <option value="M. Suneha Raj" selected>M. Suneha Raj</option>
+          </select>
+        </label>
+        <label>Allocated Budget (INR) <input type="number" id="ncBudget" value="15000" min="0" step="500" required /></label>
+        <label>Target Visitors <input type="number" id="ncTarget" value="150" min="0" required /></label>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-secondary" data-close="newCampaignDialog">Cancel</button>
+        <button type="submit" class="btn btn-primary">Create Campaign</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="logDailyDialog" class="modal-dialog">
+    <form method="dialog" id="logDailyForm" class="modal-form">
+      <div class="modal-head">
+        <h3>Log Daily Campaign Activity</h3>
+        <button type="button" class="btn-close" data-close="logDailyDialog" aria-label="Close">&times;</button>
+      </div>
+      <div class="form-grid">
+        <label>Campaign <select id="ldCamp"></select></label>
+        <label>Activity Date <input type="date" id="ldDate" value="2025-04-21" required /></label>
+        <label>Marketing Spend (INR) <input type="number" id="ldSpend" value="5000" step="100" required /></label>
+        <label>Impressions <input type="number" id="ldImp" value="12000" min="0" required /></label>
+        <label>Clicks <input type="number" id="ldClicks" value="480" min="0" required /></label>
+        <label>Landing Sessions <input type="number" id="ldSess" value="360" min="0" required /></label>
+        <label>Reg Starts <input type="number" id="ldStarts" value="95" min="0" required /></label>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-secondary" data-close="logDailyDialog">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save Daily Record</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

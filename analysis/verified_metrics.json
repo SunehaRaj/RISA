@@ -1,0 +1,365 @@
+{
+  "hygiene": {
+    "daily_marketing_duplicates_removed": 2,
+    "reg_history_duplicates_removed": 4,
+    "checkins_duplicates_removed": 20,
+    "non_external_people_excluded": {
+      "internal": 40,
+      "staff": 10,
+      "test": 10
+    },
+    "denied_checkins_count": 50,
+    "pending_unverified_checkins_count": 30,
+    "negative_vendor_credit_rows": 4,
+    "negative_vendor_credit_total_inr": -6500.0
+  },
+  "headline": {
+    "identified_external_people": 3625,
+    "campaign_identified_people": 3500,
+    "walk_in_people": 125,
+    "external_registrations": 2800,
+    "confirmed_registrations": 2500,
+    "cancelled_registrations": 183,
+    "waitlisted_registrations": 88,
+    "interested_registrations": 29,
+    "unique_verified_external_visitors": 2050,
+    "day1_visitors": 1430,
+    "day2_visitors": 1345,
+    "both_days_visitors": 725,
+    "total_net_spend_inr": 274000.0,
+    "approved_budget_inr": 300000.0,
+    "unspent_budget_inr": 26000.0,
+    "blended_cpv_inr": 133.66
+  },
+  "channels": [
+    {
+      "campaign_id": "C01",
+      "campaign_name": "Campus Ambassadors",
+      "channel": "ambassadors",
+      "owner_name": "Meera Iyer",
+      "spend_inr": 42000.0,
+      "impressions": 136929,
+      "clicks": 4862,
+      "sessions": 3685,
+      "reg_starts": 968,
+      "identified": 600,
+      "registered": 520,
+      "confirmed": 480,
+      "cancelled": 23,
+      "waitlisted": 13,
+      "interested": 4,
+      "visitors": 390,
+      "opt_outs": 18,
+      "brochure_downloads": 347,
+      "questions_submitted": 91,
+      "id_to_reg_pct": 86.7,
+      "reg_to_conf_pct": 92.3,
+      "conf_to_vis_pct": 81.2,
+      "id_to_vis_pct": 65.0,
+      "cpl_inr": 70.0,
+      "cpr_inr": 80.77,
+      "cpv_inr": 107.69
+    },
+    {
+      "campaign_id": "C02",
+      "campaign_name": "Paid Social",
+      "channel": "paid_social",
+      "owner_name": "Arjun Verma",
+      "spend_inr": 93000.0,
+      "impressions": 325693,
+      "clicks": 6867,
+      "sessions": 5282,
+      "reg_starts": 1145,
+      "identified": 960,
+      "registered": 680,
+      "confirmed": 580,
+      "cancelled": 60,
+      "waitlisted": 30,
+      "interested": 10,
+      "visitors": 340,
+      "opt_outs": 117,
+      "brochure_downloads": 244,
+      "questions_submitted": 0,
+      "id_to_reg_pct": 70.8,
+      "reg_to_conf_pct": 85.3,
+      "conf_to_vis_pct": 58.6,
+      "id_to_vis_pct": 35.4,
+      "cpl_inr": 96.88,
+      "cpr_inr": 136.76,
+      "cpv_inr": 273.53
+    },
+    {
+      "campaign_id": "C03",
+      "campaign_name": "Creator Partners",
+      "channel": "creators",
+      "owner_name": "Nisha Rao",
+      "spend_inr": 59000.0,
+      "impressions": 209666,
+      "clicks": 5274,
+      "sessions": 4066,
+      "reg_starts": 720,
+      "identified": 490,
+      "registered": 350,
+      "confirmed": 290,
+      "cancelled": 36,
+      "waitlisted": 18,
+      "interested": 6,
+      "visitors": 175,
+      "opt_outs": 43,
+      "brochure_downloads": 174,
+      "questions_submitted": 0,
+      "id_to_reg_pct": 71.4,
+      "reg_to_conf_pct": 82.9,
+      "conf_to_vis_pct": 60.3,
+      "id_to_vis_pct": 35.7,
+      "cpl_inr": 120.41,
+      "cpr_inr": 168.57,
+      "cpv_inr": 337.14
+    },
+    {
+      "campaign_id": "C04",
+      "campaign_name": "College Partnerships",
+      "channel": "college_partners",
+      "owner_name": "Meera Iyer",
+      "spend_inr": 31000.0,
+      "impressions": 150205,
+      "clicks": 6736,
+      "sessions": 5246,
+      "reg_starts": 841,
+      "identified": 500,
+      "registered": 450,
+      "confirmed": 420,
+      "cancelled": 18,
+      "waitlisted": 9,
+      "interested": 3,
+      "visitors": 385,
+      "opt_outs": 16,
+      "brochure_downloads": 403,
+      "questions_submitted": 74,
+      "id_to_reg_pct": 90.0,
+      "reg_to_conf_pct": 93.3,
+      "conf_to_vis_pct": 91.7,
+      "id_to_vis_pct": 77.0,
+      "cpl_inr": 62.0,
+      "cpr_inr": 68.89,
+      "cpv_inr": 80.52
+    },
+    {
+      "campaign_id": "C05",
+      "campaign_name": "Student Referrals",
+      "channel": "referrals",
+      "owner_name": "Dev Malhotra",
+      "spend_inr": 19000.0,
+      "impressions": 72438,
+      "clicks": 3453,
+      "sessions": 2575,
+      "reg_starts": 679,
+      "identified": 410,
+      "registered": 350,
+      "confirmed": 320,
+      "cancelled": 18,
+      "waitlisted": 9,
+      "interested": 3,
+      "visitors": 275,
+      "opt_outs": 14,
+      "brochure_downloads": 277,
+      "questions_submitted": 62,
+      "id_to_reg_pct": 85.4,
+      "reg_to_conf_pct": 91.4,
+      "conf_to_vis_pct": 85.9,
+      "id_to_vis_pct": 67.1,
+      "cpl_inr": 46.34,
+      "cpr_inr": 54.29,
+      "cpv_inr": 69.09
+    },
+    {
+      "campaign_id": "C06",
+      "campaign_name": "Organic Search",
+      "channel": "organic",
+      "owner_name": "Arjun Verma",
+      "spend_inr": 14000.0,
+      "impressions": 68402,
+      "clicks": 2404,
+      "sessions": 1893,
+      "reg_starts": 714,
+      "identified": 290,
+      "registered": 250,
+      "confirmed": 225,
+      "cancelled": 17,
+      "waitlisted": 6,
+      "interested": 2,
+      "visitors": 195,
+      "opt_outs": 11,
+      "brochure_downloads": 220,
+      "questions_submitted": 0,
+      "id_to_reg_pct": 86.2,
+      "reg_to_conf_pct": 90.0,
+      "conf_to_vis_pct": 86.7,
+      "id_to_vis_pct": 67.2,
+      "cpl_inr": 48.28,
+      "cpr_inr": 56.0,
+      "cpv_inr": 71.79
+    },
+    {
+      "campaign_id": "C07",
+      "campaign_name": "Community Groups",
+      "channel": "community",
+      "owner_name": "Nisha Rao",
+      "spend_inr": 16000.0,
+      "impressions": 65682,
+      "clicks": 2474,
+      "sessions": 1898,
+      "reg_starts": 481,
+      "identified": 250,
+      "registered": 200,
+      "confirmed": 185,
+      "cancelled": 11,
+      "waitlisted": 3,
+      "interested": 1,
+      "visitors": 165,
+      "opt_outs": 10,
+      "brochure_downloads": 153,
+      "questions_submitted": 0,
+      "id_to_reg_pct": 80.0,
+      "reg_to_conf_pct": 92.5,
+      "conf_to_vis_pct": 89.2,
+      "id_to_vis_pct": 66.0,
+      "cpl_inr": 64.0,
+      "cpr_inr": 80.0,
+      "cpv_inr": 96.97
+    }
+  ],
+  "ml_models": {
+    "registration_propensity_leakage_free": {
+      "LogisticRegression": {
+        "chron_test_auc": 0.829,
+        "chron_test_ap": 0.9364,
+        "chron_test_brier": 0.1171,
+        "cv5_auc": 0.8425,
+        "cv5_auc_ci95": [
+          0.824,
+          0.8616
+        ]
+      },
+      "HistGradientBoosting": {
+        "chron_test_auc": 0.8141,
+        "chron_test_ap": 0.923,
+        "chron_test_brier": 0.1143,
+        "cv5_auc": 0.8507,
+        "cv5_auc_ci95": [
+          0.8337,
+          0.8686
+        ]
+      }
+    },
+    "showup_propensity_confirmed": {
+      "LogisticRegression": {
+        "chron_test_auc": 0.6904,
+        "chron_test_ap": 0.8821,
+        "chron_test_brier": 0.1407,
+        "cv5_auc": 0.6883,
+        "cv5_auc_ci95": [
+          0.6648,
+          0.7136
+        ]
+      },
+      "HistGradientBoosting": {
+        "chron_test_auc": 0.6517,
+        "chron_test_ap": 0.8709,
+        "chron_test_brier": 0.1505,
+        "cv5_auc": 0.6802,
+        "cv5_auc_ci95": [
+          0.6582,
+          0.7059
+        ]
+      }
+    },
+    "showup_odds_ratios": [
+      {
+        "feature": "first_campaign_id_C02",
+        "coef": -1.0937,
+        "odds_ratio": 0.335
+      },
+      {
+        "feature": "first_campaign_id_C03",
+        "coef": -0.9949,
+        "odds_ratio": 0.37
+      },
+      {
+        "feature": "first_campaign_id_C04",
+        "coef": 0.8931,
+        "odds_ratio": 2.443
+      },
+      {
+        "feature": "first_campaign_id_C07",
+        "coef": 0.6167,
+        "odds_ratio": 1.853
+      },
+      {
+        "feature": "first_campaign_id_C06",
+        "coef": 0.3512,
+        "odds_ratio": 1.421
+      },
+      {
+        "feature": "first_campaign_id_C05",
+        "coef": 0.3436,
+        "odds_ratio": 1.41
+      },
+      {
+        "feature": "reg_lag_days",
+        "coef": 0.0665,
+        "odds_ratio": 1.069
+      },
+      {
+        "feature": "brochure_download",
+        "coef": 0.0575,
+        "odds_ratio": 1.059
+      },
+      {
+        "feature": "lead_days_before_fest",
+        "coef": 0.0263,
+        "odds_ratio": 1.027
+      },
+      {
+        "feature": "opted_out",
+        "coef": 0.0158,
+        "odds_ratio": 1.016
+      }
+    ]
+  },
+  "sponsor_activations": [
+    {
+      "brand_name": "Beardo",
+      "opportunity_name": "Beardo festival partnership",
+      "attendee_campaign_name": "Creator Partners",
+      "activation_note": "Sponsor-supported attendee campaign activation. This link records an association; it does not establish incremental visitor impact.",
+      "linked_at": "45726.5",
+      "activation_id": "L001",
+      "brand_id": "A001",
+      "opportunity_id": "O001",
+      "attendee_campaign_id": "C03"
+    },
+    {
+      "brand_name": "Mosaic Mobility",
+      "opportunity_name": "Mosaic Mobility festival partnership",
+      "attendee_campaign_name": "College Partnerships",
+      "activation_note": "Sponsor-supported attendee campaign activation. This link records an association; it does not establish incremental visitor impact.",
+      "linked_at": "45750.5",
+      "activation_id": "L002",
+      "brand_id": "A003",
+      "opportunity_id": "O004",
+      "attendee_campaign_id": "C04"
+    },
+    {
+      "brand_name": "Maple Devices",
+      "opportunity_name": "Maple Devices festival partnership",
+      "attendee_campaign_name": "Community Groups",
+      "activation_note": "Sponsor-supported attendee campaign activation. This link records an association; it does not establish incremental visitor impact.",
+      "linked_at": "45718.5",
+      "activation_id": "L003",
+      "brand_id": "A006",
+      "opportunity_id": "O007",
+      "attendee_campaign_id": "C07"
+    }
+  ]
+}
